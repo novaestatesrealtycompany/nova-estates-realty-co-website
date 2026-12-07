@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financial &amp; EMI Calculator | Nova Estates Realty Co.</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        champagne: {
+                            400: '#E5C17A',
+                            600: '#C59B48',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #09090b;
+            color: #ffffff;
+            font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+        }
+        .glass-panel {
+            background: rgba(24, 24, 27, 0.72);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Top Header -->
+    <header class="border-b border-white/10 bg-zinc-950/80 backdrop-blur-md sticky top-0 z-30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+            <a href="index.html" class="font-serif text-xl sm:text-2xl font-bold tracking-wide text-white">
+                Nova Estates <span class="text-champagne-400">Realty Co.</span>
+            </a>
+            <div class="flex items-center gap-3">
+                <a href="tel:+917204158077" class="hidden sm:inline-flex items-center gap-2 text-xs text-zinc-300 hover:text-champagne-400 transition-colors">
+                    <i class="fa-solid fa-phone text-champagne-400"></i>
+                    <span>7204158077</span>
+                </a>
+                <a href="index.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/15 text-xs font-medium text-zinc-200 hover:border-champagne-400/50 hover:text-champagne-400 transition-all">
+                    <i class="fa-solid fa-arrow-left text-xs"></i>
+                    <span>Listings</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 py-10 px-4 sm:px-6 lg:px-8 max-w-7xl w-full mx-auto space-y-8">
+        <div>
+            <a href="index.html" class="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-zinc-400 hover:text-champagne-400 transition-colors">
+                <i class="fa-solid fa-arrow-left"></i>
+                Back to Property Listings
+            </a>
+        </div>
+
+        <section class="glass-panel rounded-2xl p-6 sm:p-8 border border-white/10">
+            <!-- Calculator Header -->
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-white/10">
+                <div>
+                    <span class="text-[11px] font-semibold uppercase tracking-widest text-champagne-400">Quiet Luxury, Timeless Comfort</span>
+                    <h1 class="font-serif text-2xl sm:text-4xl font-bold text-white mt-1">Home Loan &amp; Direct Savings Calculator</h1>
+                    <p class="text-xs sm:text-sm text-zinc-400 mt-1">
+                        Estimate your monthly EMI and see how preferred developer pricing (₹500/sq.ft. reduction, up to ₹15 Lakhs) lowers your loan requirement.
+                    </p>
+                </div>
+                <label class="inline-flex items-center gap-3 cursor-pointer bg-white/5 px-4 py-2.5 rounded-xl border border-champagne-400/30 shrink-0">
+                    <input type="checkbox" id="calc-discount-toggle" checked class="accent-amber-400 w-4 h-4 cursor-pointer">
+                    <span class="text-xs font-medium text-white">Apply <span class="text-champagne-400 font-bold">₹500/sq.ft.</span> Savings</span>
+                </label>
+            </div>
+
+            <!-- Calculator Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-6">
+                <!-- Left Column: Sliders -->
+                <div class="lg:col-span-7 space-y-6">
+                    <!-- Builder Quoted Price -->
+                    <div class="space-y-2">
+                        <div class="flex justify-between items-center">
+                            <label for="calc-price" class="text-xs font-medium text-zinc-300">Builder Quoted Price</label>
+                            <span id="calc-price-display" class="text-sm font-bold text-white">₹2.00 Cr</span>
+                        </div>
+                        <input type="range" id="calc-price" min="5000000" max="100000000" step="500000" value="20000000"
+                               class="w-full h-1.5 bg-zinc-800 rounded-lg appearance-none cursor-pointer accent-amber-400">
+                        <div class="flex justify-between text-[10px] text-zinc-500">
+                            <span>₹50 Lakhs</span>
+                            <span>₹5 Cr</span>
+                            <span>₹10 Cr</span>
+                        </div>
+                    </div>
+
+                    <!-- Property Area -->
+                    <div class="space-y-2">
+                        <div class="flex justify-between items-center">
+                            <label for="calc-area" class="text-xs font-medium text-zinc-300">Property Area (Super Built-Up)</label>
+                            <span id="calc-area-display" class="text-sm font-bold text-white">2,400 sq.ft.</span>
+                        </div>
+                        <input type="range" id="calc-area" min="800" max="6000" step="100" value="2400"
+                               class="w-full h-1.5 bg-zinc-800 rounded-lg appearance-none cursor-pointer accent-amber-400">
+                        <div class="flex justify-between text-[10px] text-zinc-500">
+                            <span>800 sq.ft.</span>
+                            <span>3,000 sq.ft.</span>
+                            <span>6,000 sq.ft.</span>
+                        </div>
+                    </div>
+
+                    <!-- Down Payment -->
+                    <div class="space-y-2">
+                        <div class="flex justify-between items-center">
+                            <label for="calc-down" class="text-xs font-medium text-zinc-300">Down Payment (<span id="calc-down-pct">20</span>%)</label>
+                            <span id="calc-down-display" class="text-sm font-bold text-white">₹37.60 Lakhs</span>
+                        </div>
+                        <input type="range" id="calc-down" min="10" max="75" step="5" value="20"
+                               class="w-full h-1.5 bg-zinc-800 rounded-lg appearance-none cursor-pointer accent-amber-400">
+                        <div class="flex justify-between text-[10px] text-zinc-500">
+                            <span>10%</span>
+                            <span>20% (Standard)</span>
+                            <span>75%</span>
+                        </div>
+                    </div>
+
+                    <!-- Interest Rate & Tenure -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-1">
+                        <div class="space-y-2">
+                            <div class="flex justify-between items-center">
+                                <label for="calc-rate" class="text-xs font-medium text-zinc-300">Interest Rate (p.a.)</label>
+                                <span id="calc-rate-display" class="text-sm font-bold text-white">8.50%</span>
+                            </div>
+                            <input type="range" id="calc-rate" min="7.0" max="11.5" step="0.05" value="8.50"
+                                   class="w-full h-1.5 bg-zinc-800 rounded-lg appearance-none cursor-pointer accent-amber-400">
+                            <div class="flex justify-between text-[10px] text-zinc-500">
+                                <span>7.0%</span>
+                                <span>9.0%</span>
+                                <span>11.5%</span>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2">
+                            <div class="flex justify-between items-center">
+                                <label for="calc-tenure" class="text-xs font-medium text-zinc-300">Loan Tenure</label>
+                                <span id="calc-tenure-display" class="text-sm font-bold text-white">20 Years</span>
+                            </div>
+                            <input type="range" id="calc-tenure" min="5" max="30" step="1" value="20"
+                                   class="w-full h-1.5 bg-zinc-800 rounded-lg appearance-none cursor-pointer accent-amber-400">
+                            <div class="flex justify-between text-[10px] text-zinc-500">
+                                <span>5 Yrs</span>
+                                <span>15 Yrs</span>
+                                <span>30 Yrs</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Live Summary -->
+                <div class="lg:col-span-5 bg-black/40 rounded-2xl p-6 border border-white/10 flex flex-col justify-between space-y-6">
+                    <div class="space-y-4">
+                        <div class="text-center pb-4 border-b border-white/10">
+                            <p class="text-[11px] uppercase tracking-widest text-zinc-400">Estimated Monthly EMI</p>
+                            <div id="calc-emi-output" class="font-serif text-3xl sm:text-4xl font-bold text-champagne-400 mt-1">₹1,30,451</div>
+                            <p id="calc-emi-saved-note" class="text-[11px] text-emerald-400 mt-1">Saving ₹8,331/mo with ₹500/sq.ft. discount</p>
+                        </div>
+
+                        <div class="space-y-2.5 text-xs">
+                            <div class="flex justify-between text-zinc-400">
+                                <span>Direct Savings (₹500 × <span id="calc-area-note">2,400</span> sq.ft.)</span>
+                                <span id="calc-savings-output" class="font-bold text-emerald-400">- ₹12.00 Lakhs</span>
+                            </div>
+                            <div class="flex justify-between text-zinc-300">
+                                <span>Effective Property Price</span>
+                                <span id="calc-effective-price" class="font-semibold text-white">₹1.88 Cr</span>
+                            </div>
+                            <div class="flex justify-between text-zinc-400">
+                                <span>Loan Principal Amount</span>
+                                <span id="calc-principal-output" class="text-zinc-200">₹1.50 Cr</span>
+                            </div>
+                            <div class="flex justify-between text-zinc-400">
+                                <span>Total Interest Payable</span>
+                                <span id="calc-interest-output" class="text-zinc-200">₹1.63 Cr</span>
+                            </div>
+                        </div>
+
+                        <div class="space-y-1.5 pt-2">
+                            <div class="w-full h-2 rounded-full bg-zinc-800 overflow-hidden flex">
+                                <div id="calc-bar-principal" class="bg-champagne-400 h-full transition-all duration-300" style="width: 48%"></div>
+                                <div id="calc-bar-interest" class="bg-zinc-600 h-full transition-all duration-300" style="width: 52%"></div>
+                            </div>
+                            <div class="flex justify-between text-[10px] text-zinc-400">
+                                <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-champagne-400 inline-block"></span>Principal (<span id="calc-pct-principal">48%</span>)</span>
+                                <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-zinc-600 inline-block"></span>Interest (<span id="calc-pct-interest">52%</span>)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2 pt-2">
+                        <a id="calc-wa-schedule-btn"
+                           href="https://wa.me/917204158077?text=Hello%20Nova%20Estates%2C%20I%20would%20like%20a%20custom%20payment%20schedule."
+                           target="_blank" rel="noopener noreferrer"
+                           class="block text-center w-full py-3.5 px-6 rounded-full bg-gradient-to-r from-champagne-400 to-champagne-600 text-black text-xs font-bold uppercase tracking-widest hover:brightness-110 transition-all">
+                            Request Custom Payment Schedule
+                        </a>
+                        <p class="text-[10px] text-center text-zinc-500">Zero Brokerage • 100% Free Buyer Advisory</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chartered Accountant Free Advisory Block -->
+            <div class="mt-8 pt-6 border-t border-white/10 flex flex-col md:flex-row md:items-center justify-between gap-6 bg-white/[0.03] rounded-2xl p-6 border border-champagne-400/20">
+                <div class="space-y-1">
+                    <span class="text-[11px] font-semibold uppercase tracking-widest text-champagne-400">Complimentary CA Guidance</span>
+                    <h2 class="font-serif text-xl sm:text-2xl font-bold text-white">Get Free Advice from a Chartered Accountant</h2>
+                    <p class="text-xs text-zinc-400 max-w-2xl">
+                        Have questions on home loan tax deductions, capital gains, stamp duty &amp; registration, or milestone structuring? Call or WhatsApp <span class="text-white font-semibold">+91 72041 58077</span> for free Chartered Accountant guidance.
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-3 shrink-0">
+                    <a id="ca-wa-btn"
+                       href="https://wa.me/917204158077?text=Hello%20Nova%20Estates%2C%20I%20would%20like%20free%20Chartered%20Accountant%20advice%20on%20my%20property%20purchase%20and%20EMI%20plan."
+                       target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-gradient-to-r from-champagne-400 to-champagne-600 text-black text-xs font-bold uppercase tracking-widest hover:brightness-110 transition-all">
+                        <i class="fa-brands fa-whatsapp text-sm"></i>
+                        WhatsApp 7204158077
+                    </a>
+
+                    <a href="tel:+917204158077"
+                       class="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-champagne-400/50 text-champagne-400 text-xs font-bold uppercase tracking-widest hover:bg-champagne-400/10 transition-all">
+                        <i class="fa-solid fa-phone text-xs"></i>
+                        Call 7204158077
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/10 py-6 px-4 sm:px-6 lg:px-8 max-w-7xl w-full mx-auto text-center sm:text-left flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-zinc-500">
+        <span>Nova Estates Realty Co. • # 58/1, 13th Main, 18th Cross, Malleshwaram, Bengaluru - 560055</span>
+        <span>Zero Brokerage • 100% Free Buyer Advisory • +91 72041 58077</span>
+    </footer>
+
+    <script>
+    (function() {
+        const priceInput = document.getElementById('calc-price');
+        const areaInput = document.getElementById('calc-area');
+        const downInput = document.getElementById('calc-down');
+        const rateInput = document.getElementById('calc-rate');
+        const tenureInput = document.getElementById('calc-tenure');
+        const discountToggle = document.getElementById('calc-discount-toggle');
+
+        function formatIndianCurrency(amount) {
+            if (amount >= 10000000) {
+                return '₹' + (amount / 10000000).toFixed(2) + ' Cr';
+            } else if (amount >= 100000) {
+                return '₹' + (amount / 100000).toFixed(2) + ' Lakhs';
+            } else {
+                return '₹' + Math.round(amount).toLocaleString('en-IN');
+            }
+        }
+
+        function calculateEMI(principal, annualRate, years) {
+            if (principal <= 0) return 0;
+            const monthlyRate = annualRate / 12 / 100;
+            const months = years * 12;
+            if (monthlyRate === 0) return principal / months;
+            const factor = Math.pow(1 + monthlyRate, months);
+            return (principal * monthlyRate * factor) / (factor - 1);
+        }
+
+        function updateCalculator() {
+            const quotedPrice = parseFloat(priceInput.value);
+            const area = parseFloat(areaInput.value);
+            const downPct = parseFloat(downInput.value);
+            const rate = parseFloat(rateInput.value);
+            const tenure = parseFloat(tenureInput.value);
+            const applyDiscount = discountToggle.checked;
+
+            const rawSavings = area * 500;
+            const appliedSavings = applyDiscount ? Math.min(rawSavings, quotedPrice * 0.5) : 0;
+            const effectivePrice = quotedPrice - appliedSavings;
+
+            const downAmount = effectivePrice * (downPct / 100);
+            const principal = effectivePrice - downAmount;
+
+            const emi = calculateEMI(principal, rate, tenure);
+            const totalPayable = emi * tenure * 12;
+            const totalInterest = Math.max(0, totalPayable - principal);
+
+            const basePrincipal = quotedPrice * (1 - downPct / 100);
+            const baseEmi = calculateEMI(basePrincipal, rate, tenure);
+            const monthlySaved = Math.max(0, baseEmi - emi);
+
+            document.getElementById('calc-price-display').textContent = formatIndianCurrency(quotedPrice);
+            document.getElementById('calc-area-display').textContent = area.toLocaleString('en-IN') + ' sq.ft.';
+            document.getElementById('calc-area-note').textContent = area.toLocaleString('en-IN');
+            document.getElementById('calc-down-pct').textContent = downPct;
+            document.getElementById('calc-down-display').textContent = formatIndianCurrency(downAmount);
+            document.getElementById('calc-rate-display').textContent = rate.toFixed(2) + '%';
+            document.getElementById('calc-tenure-display').textContent = tenure + (tenure === 1 ? ' Year' : ' Years');
+
+            const formattedEmi = '₹' + Math.round(emi).toLocaleString('en-IN');
+            document.getElementById('calc-emi-output').textContent = formattedEmi;
+
+            const savedNote = document.getElementById('calc-emi-saved-note');
+            if (applyDiscount && monthlySaved > 0) {
+                savedNote.textContent = `Saving ₹${Math.round(monthlySaved).toLocaleString('en-IN')}/mo with ₹500/sq.ft. discount`;
+                savedNote.classList.remove('opacity-40');
+            } else {
+                savedNote.textContent = 'Toggle ₹500/sq.ft. savings above to see your discount';
+                savedNote.classList.add('opacity-40');
+            }
+
+            const savingsText = applyDiscount ? formatIndianCurrency(appliedSavings) : '₹0';
+            document.getElementById('calc-savings-output').textContent = applyDiscount
+                ? '- ' + formatIndianCurrency(appliedSavings)
+                : '₹0 (Not Applied)';
+            document.getElementById('calc-effective-price').textContent = formatIndianCurrency(effectivePrice);
+            document.getElementById('calc-principal-output').textContent = formatIndianCurrency(principal);
+            document.getElementById('calc-interest-output').textContent = formatIndianCurrency(totalInterest);
+
+            const total = principal + totalInterest;
+            const principalPct = total > 0 ? Math.round((principal / total) * 100) : 100;
+            const interestPct = 100 - principalPct;
+
+            document.getElementById('calc-bar-principal').style.width = principalPct + '%';
+            document.getElementById('calc-bar-interest').style.width = interestPct + '%';
+            document.getElementById('calc-pct-principal').textContent = principalPct + '%';
+            document.getElementById('calc-pct-interest').textContent = interestPct + '%';
+
+            const summaryLines =
+                `• Quoted Price: ${formatIndianCurrency(quotedPrice)}\n` +
+                `• Area: ${area.toLocaleString('en-IN')} sq.ft.\n` +
+                `• Direct Savings: ${savingsText}\n` +
+                `• Effective Price: ${formatIndianCurrency(effectivePrice)}\n` +
+                `• Estimated EMI: ${formattedEmi}/mo (${tenure} yrs @ ${rate.toFixed(2)}%)`;
+
+            const scheduleBtn = document.getElementById('calc-wa-schedule-btn');
+            if (scheduleBtn) {
+                scheduleBtn.href = 'https://wa.me/917204158077?text=' + encodeURIComponent(
+                    `Hello Nova Estates, I would like a custom payment schedule for:\n${summaryLines}`
+                );
+            }
+
+            const caWaBtn = document.getElementById('ca-wa-btn');
+            if (caWaBtn) {
+                caWaBtn.href = 'https://wa.me/917204158077?text=' + encodeURIComponent(
+                    `Hello Nova Estates, I would like free Chartered Accountant advice regarding:\n${summaryLines}`
+                );
+            }
+        }
+
+        [priceInput, areaInput, downInput, rateInput, tenureInput, discountToggle].forEach(el => {
+            el.addEventListener('input', updateCalculator);
+            el.addEventListener('change', updateCalculator);
+        });
+
+        updateCalculator();
+    })();
+    </script>
+</body>
+</html>
