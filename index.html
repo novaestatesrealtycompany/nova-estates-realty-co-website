@@ -238,16 +238,12 @@
         const DEFAULT_WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hello Nova Estates, I would like to inquire about your luxury properties.")}`;
 
         const brandLogoConfig = {
-            mode: 'svg',
-            svgContent: `<svg class="w-10 h-10 text-champagne-400" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <polygon points="50,10 90,85 10,85" stroke="currentColor" stroke-width="5" fill="none"/>
-                            <polygon points="50,28 78,78 22,78" fill="currentColor" fill-opacity="0.2"/>
-                            <circle cx="50" cy="55" r="12" fill="currentColor"/>
-                         </svg>`,
-            imageUrl: "",
-            textTitle: "NOVA ESTATES",
-            textSub: "REALTY CO."
-        };
+    mode: 'image',
+    svgContent: '',
+    imageUrl: 'https://drive.google.com/file/d/1mFbf6O4QdMnnoWKcdt5RxEjii5ALftS_/view?usp=drive_link',
+    textTitle: "NOVA ESTATES",
+    textSub: "REALTY CO."
+};
 
         function renderBrandLogo() {
             const slot = document.getElementById('brand-logo-slot');
