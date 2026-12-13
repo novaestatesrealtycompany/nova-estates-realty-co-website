@@ -308,40 +308,7 @@
             if (!key) return "Bangalore";
             return ZONE_LABELS[key] || key.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
         }
-        function sendBookingEnquiry(name, phone, project, visitDate) {
-
-    const email = "novaestatesrealtyco@gmail.com";
-    const whatsapp = "917204158077";
-
-    const message =
-        `Hello Nova Estates Realty Co.,
-
-I would like to book a private property tour.
-
-Name: ${name}
-Phone: ${phone}
-Property: ${project}
-Preferred Visit Date: ${visitDate}
-
-Please contact me regarding the booking.
-
-Thank you.`;
-
-    // Prepare email
-    const subject = encodeURIComponent("Private Property Tour Booking");
-    const emailBody = encodeURIComponent(message);
-
-    const emailURL =
-        `mailto:${email}?subject=${subject}&body=${emailBody}`;
-
-    // Prepare WhatsApp
-    const whatsappURL =
-        `https://wa.me/${whatsapp}?text=${encodeURIComponent(message)}`;
-
-    // Open WhatsApp and email
-    window.open(whatsappURL, "_blank");
-    window.location.href = emailURL;
-}
+        
 /* ------------------------------------- Property Code starts here ----------------------------- */
         const PROPERTIES = [
     {
