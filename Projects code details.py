@@ -20,6 +20,9 @@ SHEET_NAME = "Properties"
 OUTPUT_FILE = "propertiesData.js"
 EXPECTED_ROWS = 84
 
+# Column AD is the 30th column in Google Sheets (pandas position 29).
+DEVELOPER_COLUMN_INDEX = 29
+
 # Optional Google Cloud API Key (with Google Drive API enabled).
 # Leave blank if your Drive folders/files are shared as "Anyone with the link -> Viewer".
 GOOGLE_API_KEY = os.environ.get("GOOGLE_API_KEY", "").strip()
@@ -104,7 +107,8 @@ OPTIONAL_COLUMNS = [
     "Connectivity (JSON/Pipe)",
     "Amenities (JSON/Pipe)",
     "Bangalore Zone",
-    "Brochures"
+    "Brochures",
+    "Developer"
 ]
 
 
@@ -1058,6 +1062,21 @@ def read_google_sheet(sheet_url):
         for column in df.columns
     ]
 
+    # Read the developer name directly from spreadsheet column AD.
+    # Column AD is position 29 when counted from zero in pandas.
+    if len(df.columns) <= DEVELOPER_COLUMN_INDEX:
+        raise ValueError(
+            "The Google Sheet has fewer than 30 columns; "
+            "cannot read the Developer value from column AD."
+        )
+
+    df["Developer"] = (
+        df.iloc[:, DEVELOPER_COLUMN_INDEX]
+        .fillna("")
+        .astype(str)
+        .str.strip()
+    )
+
     missing_columns = [
         column
         for column in REQUIRED_COLUMNS
@@ -1164,6 +1183,9 @@ def convert_row_to_property(row):
     prop = {
         "id": property_id,
         "title": title,
+        "developer": clean_text(
+            row.get("Developer", "")
+        ),
         "subtitle": clean_text(
             row.get("Subtitle", "")
         ),
@@ -1355,6 +1377,7 @@ def convert_google_sheet_to_js(
         bro_mode = "Drive Loop" if brochure_folder_info is not None else "Static"
         print(
             f"{prop['id']}. {prop['title']} | "
+            f"Developer: {prop['developer'] or 'MISSING'} | "
             f"Zone: {prop['bangaloreZone']} | "
             f"Gallery ({img_mode}): {gallery_count} | "
             f"Brochures ({bro_mode}): {brochure_count} | "
