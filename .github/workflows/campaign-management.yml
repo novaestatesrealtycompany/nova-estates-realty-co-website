@@ -14,6 +14,7 @@ on:
           - createCampaign
           - validateCampaign
           - auditConsent
+          - auditSubscriptions
           - getEligibleContacts
 
       campaign_name:
