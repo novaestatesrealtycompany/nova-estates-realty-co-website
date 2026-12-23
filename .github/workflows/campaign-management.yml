@@ -1,1 +1,162 @@
 
+name: Nova Estates Campaign Management
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "Select campaign operation"
+        required: true
+        type: choice
+        options:
+          - testConnection
+          - getCampaigns
+          - createCampaign
+          - validateCampaign
+
+      campaign_name:
+        description: "Campaign name (for createCampaign)"
+        required: false
+        type: string
+
+      subject:
+        description: "Email subject (for createCampaign)"
+        required: false
+        type: string
+
+      email_template:
+        description: "Email template name (for createCampaign)"
+        required: false
+        type: string
+
+      segment:
+        description: "Recipient segment (e.g. Bangalore or All)"
+        required: false
+        type: string
+
+      campaign_id:
+        description: "Campaign ID (for validateCampaign)"
+        required: false
+        type: string
+
+jobs:
+  campaign-management:
+    name: Execute Campaign Operation
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install requests
+
+      - name: Execute Campaign Management
+        env:
+          SHEETS_WEBAPP_URL: ${{ secrets.SHEETS_WEBAPP_URL }}
+          SHEETS_API_SECRET: ${{ secrets.SHEETS_API_SECRET }}
+          ACTION: ${{ inputs.action }}
+          CAMPAIGN_NAME: ${{ inputs.campaign_name }}
+          SUBJECT: ${{ inputs.subject }}
+          EMAIL_TEMPLATE: ${{ inputs.email_template }}
+          SEGMENT: ${{ inputs.segment }}
+          CAMPAIGN_ID: ${{ inputs.campaign_id }}
+
+        run: |
+          python - <<'PY'
+          import os
+          import sys
+          import json
+          import requests
+
+          url = os.environ["SHEETS_WEBAPP_URL"]
+          token = os.environ["SHEETS_API_SECRET"]
+          action = os.environ["ACTION"]
+
+          payload = {
+              "token": token,
+              "action": action
+          }
+
+          if action == "createCampaign":
+              required = {
+                  "Campaign_Name": os.environ["CAMPAIGN_NAME"],
+                  "Subject": os.environ["SUBJECT"],
+                  "Email_Template": os.environ["EMAIL_TEMPLATE"],
+                  "Segment": os.environ["SEGMENT"]
+              }
+
+              missing = [
+                  key for key, value in required.items()
+                  if not value.strip()
+              ]
+
+              if missing:
+                  print("Missing campaign fields:", ", ".join(missing))
+                  sys.exit(1)
+
+              payload["campaign"] = required
+
+          elif action == "validateCampaign":
+              campaign_id = os.environ["CAMPAIGN_ID"].strip()
+
+              if not campaign_id:
+                  print("Campaign ID is required.")
+                  sys.exit(1)
+
+              payload["Campaign_ID"] = campaign_id
+
+          print("================================")
+          print("NOVA ESTATES CAMPAIGN MANAGEMENT")
+          print("================================")
+          print("Operation:", action)
+          print("Connecting to Google Sheets...")
+
+          try:
+              response = requests.post(
+                  url,
+                  json=payload,
+                  timeout=60,
+                  allow_redirects=True
+              )
+
+              response.raise_for_status()
+              result = response.json()
+
+              print("\nSERVER RESPONSE:")
+              print(json.dumps(result, indent=2, default=str))
+
+              if not result.get("success"):
+                  print("\nOperation failed.")
+                  sys.exit(1)
+
+              if action == "createCampaign":
+                  print("\nCampaign ID:", result.get("Campaign_ID"))
+                  print("Status:", result.get("Campaign_Status"))
+
+              elif action == "validateCampaign":
+                  print("\nEligible recipients:",
+                        result.get("Eligible_Recipients", 0))
+                  print("Validation:", result.get("valid"))
+                  print("Can send:", result.get("Can_Send"))
+
+              print("\nOperation completed successfully.")
+
+          except requests.exceptions.RequestException as error:
+              print("Connection error:", str(error))
+              sys.exit(1)
+
+          except ValueError:
+              print("Invalid JSON response from Google Apps Script.")
+              print(response.text[:2000])
+              sys.exit(1)
+
+          PY
+
