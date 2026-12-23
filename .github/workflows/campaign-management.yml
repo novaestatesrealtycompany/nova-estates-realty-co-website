@@ -14,6 +14,7 @@ on:
           - createCampaign
           - validateCampaign
           - auditConsent
+          - getEligibleContacts
 
       campaign_name:
         description: "Campaign name (for createCampaign)"
@@ -34,6 +35,7 @@ on:
         description: "Recipient segment (e.g. Bangalore or All)"
         required: false
         type: string
+        default: "All"
 
       campaign_id:
         description: "Campaign ID (for validateCampaign)"
@@ -114,6 +116,10 @@ jobs:
 
               payload["Campaign_ID"] = campaign_id
 
+          elif action == "getEligibleContacts":
+              segment = os.environ.get("SEGMENT", "").strip() or "All"
+              payload["Segment"] = segment
+
           print("================================")
           print("NOVA ESTATES CAMPAIGN MANAGEMENT")
           print("================================")
@@ -148,6 +154,10 @@ jobs:
                   print("Validation:", result.get("valid"))
                   print("Can send:", result.get("Can_Send"))
 
+              elif action == "getEligibleContacts":
+                  print("\nSegment:", result.get("Segment", "All"))
+                  print("Eligible contacts:", result.get("total", 0))
+
               print("\nOperation completed successfully.")
 
           except requests.exceptions.RequestException as error:
@@ -160,4 +170,3 @@ jobs:
               sys.exit(1)
 
           PY
-
