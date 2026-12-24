@@ -1,0 +1,168 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unsubscribe | Nova Estates Realty Company</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            background: #111;
+            color: #eee;
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 520px;
+            padding: 40px 28px;
+            text-align: center;
+            border: 1px solid #39342b;
+            background: #191919;
+            border-radius: 12px;
+        }
+
+        h1 {
+            color: #d6bd87;
+            font-size: 27px;
+        }
+
+        p {
+            color: #bbb;
+            line-height: 1.7;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 14px 28px;
+            border: 0;
+            border-radius: 5px;
+            background: #d6bd87;
+            color: #111;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+        }
+
+        #status {
+            margin-top: 20px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+    <main class="container">
+        <h1>Unsubscribe from Emails</h1>
+
+        <p id="description">
+            Please wait while we verify your unsubscribe link.
+        </p>
+
+        <button id="unsubscribe-button" type="button" disabled>
+            Confirm Unsubscribe
+        </button>
+
+        <p id="status" role="status" aria-live="polite"></p>
+
+        <p>Nova Estates Realty Company</p>
+    </main>
+
+    <iframe
+        id="unsubscribe-frame"
+        name="unsubscribe-frame"
+        title="Unsubscribe processing"
+        style="display:none;">
+    </iframe>
+
+    <script>
+    (function () {
+        // Replace this with your deployed Apps Script Web App URL.
+        const APPS_SCRIPT_URL =
+            "https://script.google.com/macros/s/AKfycbyf2s638JtTIHmUwR6vzqFZfup-g2TtyWuCpyJ-G4X7guSCr8z71JKyYSI71wcEXY4q/exec";
+
+        const params = new URLSearchParams(window.location.search);
+        const email = (params.get("email") || "").trim().toLowerCase();
+        const token = (params.get("token") || "").trim();
+
+        const button = document.getElementById("unsubscribe-button");
+        const description = document.getElementById("description");
+        const status = document.getElementById("status");
+
+        const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+        if (!validEmail || !token) {
+            description.textContent =
+                "This unsubscribe link is incomplete or invalid. Please contact Nova Estates for assistance.";
+            button.style.display = "none";
+            return;
+        }
+
+        if (!APPS_SCRIPT_URL.startsWith("https://script.google.com/")) {
+            description.textContent =
+                "The unsubscribe service is not configured. Please contact Nova Estates.";
+            button.style.display = "none";
+            return;
+        }
+
+        description.textContent =
+            "If you no longer wish to receive marketing emails from Nova Estates, confirm below.";
+
+        button.disabled = false;
+
+        button.addEventListener("click", function () {
+            button.disabled = true;
+            status.textContent = "Submitting your unsubscribe request...";
+
+            const form = document.createElement("form");
+            form.method = "POST";
+            form.action = APPS_SCRIPT_URL;
+            form.target = "unsubscribe-frame";
+            form.style.display = "none";
+
+            const fields = {
+                action: "unsubscribe",
+                email: email,
+                token: token
+            };
+
+            Object.keys(fields).forEach(function (key) {
+                const input = document.createElement("input");
+                input.type = "hidden";
+                input.name = key;
+                input.value = fields[key];
+                form.appendChild(input);
+            });
+
+            document.body.appendChild(form);
+            form.submit();
+
+            status.textContent =
+                "Your unsubscribe request has been submitted. Please allow a moment for processing.";
+
+            description.textContent =
+                "Thank you. Your request is being processed.";
+
+            button.style.display = "none";
+
+            setTimeout(function () {
+                form.remove();
+            }, 10000);
+        });
+    })();
+    </script>
+</body>
+</html>
